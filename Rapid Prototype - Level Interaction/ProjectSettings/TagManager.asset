@@ -53,3 +53,6 @@ TagManager:
   - name: Player
     uniqueID: 963037815
     locked: 0
+  - name: bar
+    uniqueID: 1398809623
+    locked: 0
