@@ -38,7 +38,7 @@ public class swapmoves : MonoBehaviour
                 // Debug.Log("Mouse Clicked at Screen Coordinates: " + mousePos);
 
                 if (move1Script.swappable){
-                    // Perform actions when mouse click is within specified coordinates
+                    // if move1 was selected
                     Debug.Log("swapped with 1!");
                     selected = false;
                     move1Script.attack.onBar = false;
@@ -48,7 +48,7 @@ public class swapmoves : MonoBehaviour
                     move1Script.swappable = false;
                 }
                 else if (move2Script.swappable){
-                    // Perform actions when mouse click is within specified coordinates
+                    // if move2 was selected
                     Debug.Log("swapped with 2!");
                     selected = false;
                     move2Script.attack.onBar = false;
@@ -58,7 +58,7 @@ public class swapmoves : MonoBehaviour
                     move2Script.swappable = false;
                 }
                 else if (move3Script.swappable){
-                    // Perform actions when mouse click is within specified coordinates
+                    // if move3 was selected
                     Debug.Log("swapped with 3!");
                     selected = false;
                     move3Script.attack.onBar = false;
@@ -68,7 +68,7 @@ public class swapmoves : MonoBehaviour
                     move3Script.swappable = false;
                 }
                 else if (move4Script.swappable){
-                    // Perform actions when mouse click is within specified coordinates
+                    // if move4 was selected
                     Debug.Log("swapped with 4!");
                     selected = false;
                     move4Script.attack.onBar = false;

@@ -12,8 +12,8 @@ public class attacktext : MonoBehaviour
     {
         UpdateAttackName();
 
-        attackNameText.sortingOrder = 3; // Adjust the sorting order as needed
-        attackNameText.sortingLayerID = SortingLayer.NameToID("bar");
+        attackNameText.sortingOrder = 3; // Adjusts sorting layer
+        attackNameText.sortingLayerID = SortingLayer.NameToID("bar"); // refers to our layer
     }
 
     void Update()
@@ -27,11 +27,11 @@ public class attacktext : MonoBehaviour
     {
         if (attackname != null && attackname.unlocked)
         {
-            attackNameText.text = attackname.name; // Assuming attackbar has a "name" property
+            attackNameText.text = attackname.name; // move has been unlocked
         }
         else
         {
-            attackNameText.text = "????"; // Or set a default text if attackbar is not unlocked or attackname is null
+            attackNameText.text = "????"; // has not been unlocked yet
         }
     }
 }

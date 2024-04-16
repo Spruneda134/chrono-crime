@@ -23,9 +23,9 @@ public class BarMoveList : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.M)) // Check if the 'm' key is pressed
         {
-            if (onScreen)
+            if (onScreen)  // if the bar is on screen, it moves it off screen
             {
-                newPosition.x = 5;
+                newPosition.x = 5; 
                 onScreen = false;
                 MoveListBar.transform.localPosition = newPosition;
             }
@@ -38,17 +38,17 @@ public class BarMoveList : MonoBehaviour
         Debug.Log("Clicked on " + gameObject.name); // Log the name of the clicked object for debugging
 
 
-        if (onScreen)
+        if (onScreen) // if its alredy on screen, move it off screen
         {
             newPosition.x = 8;
             onScreen = false;
         }
-        else
+        else // if its off screen, move it on screen
         {
             newPosition.x = -1;
             onScreen = true;
         }
 
-        MoveListBar.transform.localPosition = newPosition;
+        MoveListBar.transform.localPosition = newPosition; 
     }
 }

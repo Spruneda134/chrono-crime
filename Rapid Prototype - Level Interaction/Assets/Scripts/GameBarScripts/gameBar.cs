@@ -19,7 +19,6 @@ public class gameBar : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.M)) // Check if the 'm' key is pressed
         {
-            // Call your custom method or trigger your desired action here
             HandleMKeyPress();
         }
         
@@ -27,19 +26,19 @@ public class gameBar : MonoBehaviour
 
     void HandleMKeyPress()
     {
-        // Get the current position of the object
+        // position of the gamebar
         Vector3 currentPosition = transform.localPosition;
 
+        // position of the move list bar
         Vector3 position2 = MoveListBar.transform.localPosition;
 
-        if(onScreen){
-        // Set the x value of the position to 23
+        if(onScreen){ //if its on screen, move it off screen
         currentPosition.x = 25;
         onScreen = false;
 
         position2.x = 8;
         }
-        else{
+        else{ // if its off screen, move it on screen
         currentPosition.x = 13;
         onScreen = true;
 
@@ -50,8 +49,6 @@ public class gameBar : MonoBehaviour
         transform.localPosition = currentPosition;
         MoveListBar.transform.localPosition = position2;
 
-        // Implement your desired action here
         Debug.Log("M key pressed!");
-        // You can add your own logic or function call here
     }
 }
