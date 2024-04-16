@@ -1,0 +1,114 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class swapmoves : MonoBehaviour
+{
+    public attackbar attackname; 
+    private bool selected = false;
+
+
+    public GameObject move1;
+    public GameObject move2;
+    public GameObject move3;
+    public GameObject move4;
+
+    private BarMove move1Script;
+    private BarMove move2Script;
+    private BarMove move3Script;
+    private BarMove move4Script;
+
+    // Start is called before the first frame update
+    void Start()
+    {
+    move1Script = move1.GetComponent<BarMove>();
+    move2Script = move2.GetComponent<BarMove>();
+    move3Script = move3.GetComponent<BarMove>();
+    move4Script = move4.GetComponent<BarMove>();
+    
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if (selected){
+            if (Input.GetMouseButtonDown(0)){
+                // Get the mouse position in screen coordinates
+                Vector3 mousePos = Input.mousePosition;
+                // Debug.Log("Mouse Clicked at Screen Coordinates: " + mousePos);
+
+                if (move1Script.swappable){
+                    // Perform actions when mouse click is within specified coordinates
+                    Debug.Log("swapped with 1!");
+                    selected = false;
+                    move1Script.attack.onBar = false;
+                    attackname.onBar = true;
+                    move1Script.attack = attackname;
+                    // move1scr.ChangeAttackScript(selfattack);
+                    move1Script.swappable = false;
+                }
+                else if (move2Script.swappable){
+                    // Perform actions when mouse click is within specified coordinates
+                    Debug.Log("swapped with 2!");
+                    selected = false;
+                    move2Script.attack.onBar = false;
+                    attackname.onBar = true;
+                    move2Script.attack = attackname;
+                    // move2scr.ChangeAttackScript(selfattack);
+                    move2Script.swappable = false;
+                }
+                else if (move3Script.swappable){
+                    // Perform actions when mouse click is within specified coordinates
+                    Debug.Log("swapped with 3!");
+                    selected = false;
+                    move3Script.attack.onBar = false;
+                    attackname.onBar = true;
+                    move3Script.attack = attackname;
+                    // move3scr.ChangeAttackScript(selfattack);
+                    move3Script.swappable = false;
+                }
+                else if (move4Script.swappable){
+                    // Perform actions when mouse click is within specified coordinates
+                    Debug.Log("swapped with 4!");
+                    selected = false;
+                    move4Script.attack.onBar = false;
+                    attackname.onBar = true;
+                    move4Script.attack = attackname;
+                    // move4scr.ChangeAttackScript(selfattack);
+                    move4Script.swappable = false;
+                }
+            }
+
+        }
+        
+    }
+
+
+        //739.00, 342.80
+        //915, 290
+        // 915 224
+        //915 162
+        //915 106
+
+
+
+// if i click itself
+    void OnMouseDown()
+    {
+
+        if (!(attackname.unlocked) || attackname.onBar){
+            Debug.Log("can not be selected!");
+            selected = false;
+        }
+        else{
+            Debug.Log(attackname.name + " was selected!");
+            selected = true;
+
+        }
+        move1Script.swappable = false;
+        move2Script.swappable = false;
+        move3Script.swappable = false;
+        move4Script.swappable = false;
+    }
+
+}
