@@ -16,9 +16,8 @@ public class BarHealth : MonoBehaviour
         // Initialize health text
         UpdateHealthText();
 
-        healthText.sortingOrder = 3; 
+        healthText.sortingOrder = 3; // sorting layer
         healthText.sortingLayerID = SortingLayer.NameToID("bar");
-        // Adjust the sorting order as needed
 
     }
 

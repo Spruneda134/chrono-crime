@@ -17,7 +17,7 @@ public class BarMove : MonoBehaviour
         // Initialize health text
         UpdateAttackBarName();
 
-        attackBarNameText.sortingOrder = 3; // Adjust the sorting order as needed
+        attackBarNameText.sortingOrder = 3; // Adjusts the sorting order
         attackBarNameText.sortingLayerID = SortingLayer.NameToID("bar");
 
     }
@@ -34,12 +34,12 @@ public class BarMove : MonoBehaviour
     {
         if (attackBarNameText != null)
         {
-            attackBarNameText.text = attack.name;
+            attackBarNameText.text = attack.name; //sets attack name based on name
         }
     }
 
     void OnMouseDown()
     {
-        swappable = true;
+        swappable = true; // the move has been selected
     }
 }
