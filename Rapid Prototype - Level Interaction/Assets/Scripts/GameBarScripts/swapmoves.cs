@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using TMPro;
 
 public class swapmoves : MonoBehaviour
 {
@@ -17,6 +18,8 @@ public class swapmoves : MonoBehaviour
     private BarMove move2Script;
     private BarMove move3Script;
     private BarMove move4Script;
+
+    public TextMeshPro GameText; 
 
     // Start is called before the first frame update
     void Start()
@@ -96,13 +99,21 @@ public class swapmoves : MonoBehaviour
     void OnMouseDown()
     {
 
-        if (!(attackname.unlocked) || attackname.onBar){
+        if (!attackname.unlocked){
             Debug.Log("can not be selected!");
             selected = false;
+            GameText.text = "Move has not been unlocked yet";
+
+        }
+        else if(attackname.onBar){
+            Debug.Log("can not be selected!");
+            selected = false;
+            GameText.text = "Move is already on bar";
         }
         else{
             Debug.Log(attackname.name + " was selected!");
             selected = true;
+            GameText.text = ""; 
 
         }
         move1Script.swappable = false;
