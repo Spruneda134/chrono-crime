@@ -10,11 +10,16 @@ public class gameBar : MonoBehaviour
     public GameObject MoveListBar;
     public TextMeshPro GameText; 
 
+    public TextMeshPro ControlDescription; 
+
     // Start is called before the first frame update
     void Start()
     {
         GameText.sortingOrder = 3; // Adjusts sorting layer
         GameText.sortingLayerID = SortingLayer.NameToID("bar"); // refers to our layer
+
+        ControlDescription.sortingOrder = 3; // Adjusts sorting layer
+        ControlDescription.sortingLayerID = SortingLayer.NameToID("bar"); // refers to our layer
         
     }
 
