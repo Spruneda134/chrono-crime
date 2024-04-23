@@ -18,7 +18,7 @@ public class Unit : MonoBehaviour
     }
 
     public void DealDamage(int atk){
-        curHealth -= atk/5; 
+        curHealth -= atk; 
 
         if(curHealth <=0){
             // dead

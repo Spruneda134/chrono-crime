@@ -17,18 +17,23 @@ public class TurnedBasedSystemScript : MonoBehaviour
     public States state;
     public TextMeshProUGUI stateText; 
     public PointerHover selectScript; 
+    public SpriteRenderer backBtn; 
 
     // get player inputs
     public ActionTest actionSelected = null; 
+    bool pressedBackBtn =false ; 
+    public Unit Player; 
 
     // Start is called before the first frame update
     void Start()
     {
+        backBtn.enabled = false; 
         state = States.setUp;
         StartCoroutine(Setup()); 
     }
 
     IEnumerator Setup(){
+        state = States.setUp; 
         stateText.text = "Setting up...";
        
         yield return new WaitForSeconds(3f);
@@ -38,17 +43,23 @@ public class TurnedBasedSystemScript : MonoBehaviour
 
     IEnumerator PlayerTurn(){
         stateText.text = "Player Turn: ";
-
         yield return new WaitForSeconds(1f);
-        
         stateText.text = "Select action: ";
         state = States.playerTurnA;
     }
 
-    void EnemyTurn(){
+    IEnumerator EnemyTurn(){
+        yield return new WaitForSeconds(3f);
+        state = States.enemyTurn; 
+        backBtn.enabled = false; 
         stateText.text = "Enemy Turn: ";
-
-        
+        yield return new WaitForSeconds(2f);
+        stateText.text = "Enemy uses Bleep Blop";
+        yield return new WaitForSeconds(1f);
+        stateText.text = "You take 507 damage";
+        Player.DealDamage(507);
+        yield return new WaitForSeconds(2f);
+        StartCoroutine(PlayerTurn());
     }
     
     //needs both btn and enemyUnit
@@ -58,9 +69,18 @@ public class TurnedBasedSystemScript : MonoBehaviour
         if(actionSelected == null)
             return false; 
         Debug.Log("Endphase");
+        backBtn.enabled = false; 
 
         // use a action script to perfrom action on the unit script
+        actionSelected.action(selectScript.GetSet);
+        stateText.text = actionSelected.name + " dealt " + actionSelected.dmg + " to " + selectScript.GetSet;
+ 
+        actionSelected = null; 
+        selectScript = null;
+        Debug.Log(selectScript);Debug.Log(actionSelected);
 
+
+        StartCoroutine(EnemyTurn());  
         // win 
 
         // lose
@@ -71,9 +91,11 @@ public class TurnedBasedSystemScript : MonoBehaviour
     public void ButtonPressed(Button _btn){
         if(state != States.playerTurnA)
             return; 
-        stateText.text = "Select Enemy: ";
+        // after btn press have the abort btn reveal itself 
+        backBtn.enabled = true; 
+
+        stateText.text = "selected: " + _btn + " Select Enemy: ";
         actionSelected = _btn.GetComponent<ActionTest>() ; 
-        Debug.Log(_btn);
         // save btn, deactivate buttons, wait for enemy selection
         state = States.playerTurnB;
         StartCoroutine(WaitForSelectEnemy());
@@ -81,28 +103,36 @@ public class TurnedBasedSystemScript : MonoBehaviour
 
     IEnumerator WaitForSelectEnemy(){
         yield return StartCoroutine(SelectEnemy());
-        EnemyTurn(); 
     }
 
     private IEnumerator SelectEnemy(){
         bool loop = false; 
         while(!loop){
             // if click on enemy, loop = true
-            //Debug.Log("in loop ");
             if(Input.GetKeyDown("backspace")){
-                stateText.text = "Abort action... ";
-                yield return new WaitForSeconds(2f);
-                StartCoroutine(PlayerTurn()); 
+                Debug.Log("backBtn");
+                StartCoroutine(Setup());
                 loop = true; 
             }
-            if(EndPhase()){
+            else if(pressedBackBtn){
+                Debug.Log("backBtn");
+                StartCoroutine(Setup());
                 loop = true; 
+                pressedBackBtn = false; 
             }
-                
-
-            yield return null; 
+            else if(EndPhase())
+                loop = true; 
+            else
+                yield return null; 
         }
 
+    }
+
+    public void BackBtnClick(){
+        if(state != States.playerTurnB)
+            return; 
+        pressedBackBtn = true; 
+        backBtn.enabled = false; 
     }
 
     
