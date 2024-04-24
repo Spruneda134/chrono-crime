@@ -2,17 +2,16 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class ActionTest : MonoBehaviour
+public class HealActionTest : MonoBehaviour
 {
+    // action: player presses button, player Unit gains health to curHealth
 
-    // placment for a action script 
-    public int dmg = 10; 
-    Unit Enemy;
-    public void action(Unit enemy){
-        enemy.DealDamage(dmg);
-        return; 
-
+    public int heal = 20; 
+    public void ActionHeal(Unit Player){
+        Player.curHealth += 20; 
+        return ;
     }
+
 
 
     // Start is called before the first frame update

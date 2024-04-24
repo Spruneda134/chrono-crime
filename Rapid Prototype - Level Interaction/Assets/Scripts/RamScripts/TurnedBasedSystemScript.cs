@@ -20,7 +20,7 @@ public class TurnedBasedSystemScript : MonoBehaviour
     public SpriteRenderer backBtn; 
 
     // get player inputs
-    public ActionTest actionSelected = null; 
+    public ActionTest actionSelected; 
     bool pressedBackBtn =false ; 
     public Unit Player; 
 
@@ -29,13 +29,13 @@ public class TurnedBasedSystemScript : MonoBehaviour
     {
         backBtn.enabled = false; 
         state = States.setUp;
+        actionSelected = GetComponent<ActionTest>(); 
         StartCoroutine(Setup()); 
     }
 
     IEnumerator Setup(){
         state = States.setUp; 
         stateText.text = "Setting up...";
-       
         yield return new WaitForSeconds(3f);
 
         StartCoroutine(PlayerTurn()); 
@@ -71,20 +71,50 @@ public class TurnedBasedSystemScript : MonoBehaviour
         Debug.Log("Endphase");
         backBtn.enabled = false; 
 
-        // use a action script to perfrom action on the unit script
-        actionSelected.action(selectScript.GetSet);
-        stateText.text = actionSelected.name + " dealt " + actionSelected.dmg + " to " + selectScript.GetSet;
- 
-        actionSelected = null; 
-        selectScript = null;
+        // this is hard coded for a single script 
+        if(actionSelected.name == "Punch"){
+            actionSelected.ActionPunch(selectScript.GetSet);
+            stateText.text = actionSelected.name + " dealt " + actionSelected.dmg + " to " + selectScript.GetSet;
+        }
+        else if(actionSelected.name == "Heal"){
+            actionSelected.ActionHeal(Player);
+            stateText.text = actionSelected.name + " Healed Player " + actionSelected.heal; 
+        }
+        else if(actionSelected.name =="MultiHit"){}
+        else if(actionSelected.name =="PlayDead"){}
+        else{
+            //something went wrong
+        }
+        // check if unit enemy is dead,
+        if(selectScript.GetSet.curHealth <= 0)
+        {
+            // player has won
+            StartCoroutine(PlayerWin());
+        }
+        else if(Player.curHealth <= 0){
+            // plahyer has lost
+            StartCoroutine(PlayerLose());
+        }
+        else{
+            // game is ongoing
+            actionSelected = null; 
+            selectScript = null;
+            StartCoroutine(EnemyTurn());  
+        }
         Debug.Log(selectScript);Debug.Log(actionSelected);
-
-
-        StartCoroutine(EnemyTurn());  
-        // win 
-
-        // lose
         return true;
+    }
+    
+    IEnumerator PlayerWin(){
+        stateText.text = "Defeated " + selectScript.GetSet; 
+        yield return new WaitForSeconds(2f);
+        //load previous scene with defeated enemy 
+
+    }
+
+    IEnumerator PlayerLose(){
+        stateText.text = "You were Defeated... ";
+        yield return new WaitForSeconds(3f);
     }
 
 
@@ -95,10 +125,16 @@ public class TurnedBasedSystemScript : MonoBehaviour
         backBtn.enabled = true; 
 
         stateText.text = "selected: " + _btn + " Select Enemy: ";
-        actionSelected = _btn.GetComponent<ActionTest>() ; 
-        // save btn, deactivate buttons, wait for enemy selection
-        state = States.playerTurnB;
-        StartCoroutine(WaitForSelectEnemy());
+        Debug.Log(actionSelected.name);
+        if(actionSelected.name == "Heal"){
+            actionSelected.ActionHeal(Player);
+            StartCoroutine(EnemyTurn());
+        }else{
+            // save btn, deactivate buttons, wait for enemy selection
+            state = States.playerTurnB;
+            StartCoroutine(WaitForSelectEnemy());
+        }
+        
     }
 
     IEnumerator WaitForSelectEnemy(){

@@ -65,21 +65,24 @@
     <Analyzer Include="D:\Unity\Hub\Editor\2023.2.5f1\Editor\Data\Tools\Unity.SourceGenerators\Unity.UIToolkit.SourceGenerator.dll" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Assets\Scripts\RamScripts\DoTActionTest.cs" />
     <Compile Include="Assets\Scripts\GameBarScripts\attackbar.cs" />
     <Compile Include="Assets\Scripts\GameBarScripts\BarMove.cs" />
     <Compile Include="Assets\Scripts\GameBarScripts\gameBar.cs" />
-    <Compile Include="Assets\TurnedBasedSystemScript.cs" />
-    <Compile Include="Assets\Unit.cs" />
+    <Compile Include="Assets\Scripts\RamScripts\MultiTargetActionTest.cs" />
+    <Compile Include="Assets\Scripts\RamScripts\PointerHover.cs" />
     <Compile Include="Assets\Scripts\GameBarScripts\BarStamina.cs" />
-    <Compile Include="Assets\PointerHover.cs" />
     <Compile Include="Assets\Scripts\Gameplay\Interactable.cs" />
+    <Compile Include="Assets\Scripts\RamScripts\TurnedBasedSystemScript.cs" />
+    <Compile Include="Assets\Scripts\RamScripts\ActionTest.cs" />
     <Compile Include="Assets\Scripts\Character\NPCController.cs" />
     <Compile Include="Assets\Scripts\Character\PlayerController.cs" />
     <Compile Include="Assets\Scripts\GameBarScripts\swapmoves.cs" />
+    <Compile Include="Assets\Scripts\RamScripts\HealActionTest.cs" />
     <Compile Include="Assets\Scripts\GameBarScripts\attacktext.cs" />
-    <Compile Include="Assets\ActionTest.cs" />
     <Compile Include="Assets\Scripts\GameBarScripts\BarMoveList.cs" />
     <Compile Include="Assets\Scripts\GameBarScripts\BarHealth.cs" />
+    <Compile Include="Assets\Scripts\RamScripts\Unit.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />

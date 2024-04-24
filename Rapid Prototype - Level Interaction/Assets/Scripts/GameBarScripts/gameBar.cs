@@ -1,16 +1,25 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using TMPro;
 
 public class gameBar : MonoBehaviour
 {
     private bool onScreen = false;
 
     public GameObject MoveListBar;
+    public TextMeshPro GameText; 
+
+    public TextMeshPro ControlDescription; 
 
     // Start is called before the first frame update
     void Start()
     {
+        GameText.sortingOrder = 3; // Adjusts sorting layer
+        GameText.sortingLayerID = SortingLayer.NameToID("bar"); // refers to our layer
+
+        ControlDescription.sortingOrder = 3; // Adjusts sorting layer
+        ControlDescription.sortingLayerID = SortingLayer.NameToID("bar"); // refers to our layer
         
     }
 
@@ -19,6 +28,7 @@ public class gameBar : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.M)) // Check if the 'm' key is pressed
         {
+            GameText.text = ""; 
             HandleMKeyPress();
         }
         

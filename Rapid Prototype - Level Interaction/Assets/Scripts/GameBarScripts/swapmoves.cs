@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using TMPro;
 
 public class swapmoves : MonoBehaviour
 {
@@ -18,6 +19,9 @@ public class swapmoves : MonoBehaviour
     private BarMove move3Script;
     private BarMove move4Script;
 
+    public TextMeshPro GameText; 
+    public TextMeshPro MoveDescription; 
+
     // Start is called before the first frame update
     void Start()
     {
@@ -25,6 +29,9 @@ public class swapmoves : MonoBehaviour
     move2Script = move2.GetComponent<BarMove>();
     move3Script = move3.GetComponent<BarMove>();
     move4Script = move4.GetComponent<BarMove>();
+
+    MoveDescription.sortingOrder = 3;
+    MoveDescription.sortingLayerID = SortingLayer.NameToID("bar");
     
     }
 
@@ -96,19 +103,45 @@ public class swapmoves : MonoBehaviour
     void OnMouseDown()
     {
 
-        if (!(attackname.unlocked) || attackname.onBar){
+        if (!attackname.unlocked){
+            Debug.Log("can not be selected!");
+            selected = false;
+        }
+        else if(attackname.onBar){
             Debug.Log("can not be selected!");
             selected = false;
         }
         else{
             Debug.Log(attackname.name + " was selected!");
             selected = true;
+            GameText.text = ""; 
 
         }
         move1Script.swappable = false;
         move2Script.swappable = false;
         move3Script.swappable = false;
         move4Script.swappable = false;
+    }
+
+    void OnMouseOver()
+    {
+        //If your mouse hovers over the GameObject with the script attached, output this message
+        MoveDescription.text = "Move Description";
+
+        if (!attackname.unlocked){
+            GameText.text = "Move has not been unlocked yet";
+
+        }
+        else if(attackname.onBar){
+            GameText.text = "Move is already on bar";
+        }
+    }
+
+    void OnMouseExit()
+    {
+        //The mouse is no longer hovering over the GameObject so output this message each frame
+        MoveDescription.text = "";
+        GameText.text = "";
     }
 
 }

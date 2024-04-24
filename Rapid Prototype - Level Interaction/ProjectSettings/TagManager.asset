@@ -53,6 +53,12 @@ TagManager:
   - name: Player
     uniqueID: 963037815
     locked: 0
+  - name: NPC
+    uniqueID: 2813803973
+    locked: 0
+  - name: CoverPlayer
+    uniqueID: 2638784617
+    locked: 0
   - name: bar
     uniqueID: 1398809623
     locked: 0
