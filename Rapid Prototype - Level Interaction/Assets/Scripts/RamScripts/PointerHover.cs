@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEditorInternal;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -7,8 +8,8 @@ using UnityEngine.EventSystems;
 public class PointerHover : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     public SpriteRenderer target;
-    public TurnedBasedSystemScript flow; 
-    Unit enemyAttri; 
+    public TurnedBasedSystem flow; 
+    NpcUnit enemyAttri; 
     // Start is called before the first frame update
     void Start()
     {
@@ -16,25 +17,24 @@ public class PointerHover : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
         target.enabled = false; 
     }
 
-    public Unit GetSet{
+    public NpcUnit GetSet{
         get{ return enemyAttri; }
         set{ enemyAttri = value;}
     }
 
     public void OnPointerEnter(PointerEventData eventData)
     {
-        target.enabled = true;         
+        target.enabled = true;
     }
     public void OnPointerExit(PointerEventData eventData)
     {
-        target.enabled = false; 
+        target.enabled = false;
     }
 
-    public void click(){
-        if (flow.state != TurnedBasedSystemScript.States.playerTurnB)
+    public void Clicked(){
+        if (flow.state != TurnedBasedSystem.States.playerTurnB)
             return; 
-        enemyAttri = GetComponentInParent<Unit>(); 
-        Debug.Log(GetSet);
+        enemyAttri = GetComponentInParent<NpcUnit>(); 
     }
 
     

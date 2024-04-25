@@ -7,6 +7,8 @@ public class BarMove : MonoBehaviour
 {
     public attackbar attack;
     public bool swappable = false;
+    public priorityMoves moveList; 
+
 
 
     public TextMeshPro attackBarNameText; // Reference to the TextMeshPro component
@@ -19,14 +21,12 @@ public class BarMove : MonoBehaviour
 
         attackBarNameText.sortingOrder = 3; // Adjusts the sorting order
         attackBarNameText.sortingLayerID = SortingLayer.NameToID("bar");
-
     }
 
     // Update is called once per frame
     void Update()
     {
         UpdateAttackBarName();
-        
     }
 
     // Update the health text

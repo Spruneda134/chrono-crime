@@ -6227,11 +6227,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   attackname: {fileID: 1701335401}
+  moveAlloc: {fileID: 0}
   move1: {fileID: 1877213327}
   move2: {fileID: 696742287}
   move3: {fileID: 2053067539}
   move4: {fileID: 432109710}
   GameText: {fileID: 1016194467}
+  MoveDescription: {fileID: 0}
 --- !u!1 &157274251
 GameObject:
   m_ObjectHideFlags: 0
@@ -6422,6 +6424,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   MoveListBar: {fileID: 1865049586}
   GameText: {fileID: 1016194467}
+  ControlDescription: {fileID: 1016194467}
 --- !u!1 &228473459
 GameObject:
   m_ObjectHideFlags: 0
@@ -13270,6 +13273,51 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!1 &278173903
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 278173905}
+  - component: {fileID: 278173904}
+  m_Layer: 0
+  m_Name: MoveListAlloc
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &278173904
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 278173903}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c63892874d0eeb24c9a7403820397e3b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  arrMoves: []
+--- !u!4 &278173905
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 278173903}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.8142108, y: 0.56166255, z: 0.05110404}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &305654691
 GameObject:
   m_ObjectHideFlags: 0
@@ -14857,11 +14905,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   attackname: {fileID: 1937546040}
+  moveAlloc: {fileID: 0}
   move1: {fileID: 1877213327}
   move2: {fileID: 696742287}
   move3: {fileID: 2053067539}
   move4: {fileID: 432109710}
   GameText: {fileID: 1016194467}
+  MoveDescription: {fileID: 0}
 --- !u!1 &432109710
 GameObject:
   m_ObjectHideFlags: 0
@@ -14965,6 +15015,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   attack: {fileID: 1535435750}
   swappable: 0
+  moveList: {fileID: 278173904}
   attackBarNameText: {fileID: 228473461}
 --- !u!61 &432109714
 BoxCollider2D:
@@ -15667,11 +15718,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   attackname: {fileID: 1543393571}
+  moveAlloc: {fileID: 0}
   move1: {fileID: 1877213327}
   move2: {fileID: 696742287}
   move3: {fileID: 2053067539}
   move4: {fileID: 432109710}
   GameText: {fileID: 1016194467}
+  MoveDescription: {fileID: 0}
 --- !u!1 &540187568
 GameObject:
   m_ObjectHideFlags: 0
@@ -16011,11 +16064,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   attackname: {fileID: 1641205364}
+  moveAlloc: {fileID: 0}
   move1: {fileID: 1877213327}
   move2: {fileID: 696742287}
   move3: {fileID: 2053067539}
   move4: {fileID: 432109710}
   GameText: {fileID: 1016194467}
+  MoveDescription: {fileID: 0}
 --- !u!1 &565755853
 GameObject:
   m_ObjectHideFlags: 0
@@ -16504,6 +16559,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   attack: {fileID: 1701335401}
   swappable: 0
+  moveList: {fileID: 278173904}
   attackBarNameText: {fileID: 1158299296}
 --- !u!61 &696742291
 BoxCollider2D:
@@ -19054,11 +19110,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   attackname: {fileID: 749249908}
+  moveAlloc: {fileID: 0}
   move1: {fileID: 1877213327}
   move2: {fileID: 696742287}
   move3: {fileID: 2053067539}
   move4: {fileID: 432109710}
   GameText: {fileID: 1016194467}
+  MoveDescription: {fileID: 0}
 --- !u!1 &749249906
 GameObject:
   m_ObjectHideFlags: 0
@@ -19445,11 +19503,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   attackname: {fileID: 1705172041}
+  moveAlloc: {fileID: 0}
   move1: {fileID: 1877213327}
   move2: {fileID: 696742287}
   move3: {fileID: 2053067539}
   move4: {fileID: 432109710}
   GameText: {fileID: 1016194467}
+  MoveDescription: {fileID: 0}
 --- !u!1 &906533584
 GameObject:
   m_ObjectHideFlags: 0
@@ -20520,11 +20580,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   attackname: {fileID: 157274253}
+  moveAlloc: {fileID: 0}
   move1: {fileID: 1877213327}
   move2: {fileID: 696742287}
   move3: {fileID: 2053067539}
   move4: {fileID: 432109710}
   GameText: {fileID: 1016194467}
+  MoveDescription: {fileID: 0}
 --- !u!1 &1182001875
 GameObject:
   m_ObjectHideFlags: 0
@@ -22233,11 +22295,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   attackname: {fileID: 1287022219}
+  moveAlloc: {fileID: 0}
   move1: {fileID: 1877213327}
   move2: {fileID: 696742287}
   move3: {fileID: 2053067539}
   move4: {fileID: 432109710}
   GameText: {fileID: 1016194467}
+  MoveDescription: {fileID: 0}
 --- !u!1 &1608602485
 GameObject:
   m_ObjectHideFlags: 0
@@ -23091,11 +23155,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   attackname: {fileID: 2119884312}
+  moveAlloc: {fileID: 0}
   move1: {fileID: 1877213327}
   move2: {fileID: 696742287}
   move3: {fileID: 2053067539}
   move4: {fileID: 432109710}
   GameText: {fileID: 1016194467}
+  MoveDescription: {fileID: 0}
 --- !u!1 &1877213327
 GameObject:
   m_ObjectHideFlags: 0
@@ -23199,6 +23265,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   attack: {fileID: 2119884312}
   swappable: 0
+  moveList: {fileID: 278173904}
   attackBarNameText: {fileID: 455054846}
 --- !u!61 &1877213331
 BoxCollider2D:
@@ -23410,11 +23477,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   attackname: {fileID: 1535435750}
+  moveAlloc: {fileID: 0}
   move1: {fileID: 1877213327}
   move2: {fileID: 696742287}
   move3: {fileID: 2053067539}
   move4: {fileID: 432109710}
   GameText: {fileID: 1016194467}
+  MoveDescription: {fileID: 0}
 --- !u!1 &1935176270
 GameObject:
   m_ObjectHideFlags: 0
@@ -60248,6 +60317,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   attack: {fileID: 1287022219}
   swappable: 0
+  moveList: {fileID: 278173904}
   attackBarNameText: {fileID: 1166443238}
 --- !u!61 &2053067543
 BoxCollider2D:
@@ -60731,3 +60801,4 @@ SceneRoots:
   - {fileID: 2073252751}
   - {fileID: 565755858}
   - {fileID: 1156349370}
+  - {fileID: 278173905}

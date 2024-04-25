@@ -6,8 +6,7 @@ public class attackbar : MonoBehaviour
 {
     public bool unlocked;
     public bool onBar;
-
-    public string name;
+    //public string name;
 
 
     // Start is called before the first frame update
