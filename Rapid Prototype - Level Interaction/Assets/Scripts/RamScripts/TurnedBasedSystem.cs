@@ -85,8 +85,13 @@ public class TurnedBasedSystem : MonoBehaviour
                 // someting went wrong 
                 break; 
         }
-        selectScript.GetSet = null;
-        StartCoroutine(PlayerTurn());
+        if(Player.curHealth <= 0){
+            // plahyer has lost
+            StartCoroutine(PlayerLose());
+        }else{
+            selectScript.GetSet = null;
+            StartCoroutine(PlayerTurn());
+        }
          
     }
 
