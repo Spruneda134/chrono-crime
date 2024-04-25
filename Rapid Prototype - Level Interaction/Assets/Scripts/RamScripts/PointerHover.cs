@@ -8,10 +8,8 @@ using UnityEngine.EventSystems;
 public class PointerHover : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     public SpriteRenderer target;
-    public TurnedBasedSystemScript flow; 
-    Unit enemyAttri; 
-    public TextMeshProUGUI enemyInfo; 
-    public Unit enem; 
+    public TurnedBasedSystem flow; 
+    NpcUnit enemyAttri; 
     // Start is called before the first frame update
     void Start()
     {
@@ -19,7 +17,7 @@ public class PointerHover : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
         target.enabled = false; 
     }
 
-    public Unit GetSet{
+    public NpcUnit GetSet{
         get{ return enemyAttri; }
         set{ enemyAttri = value;}
     }
@@ -27,21 +25,16 @@ public class PointerHover : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
     public void OnPointerEnter(PointerEventData eventData)
     {
         target.enabled = true;
-        enemyInfo.text = 
-        "Health: "+enem.curHealth+"\n"+ 
-        "Debuff: "+enem.debuff+"\n"+
-        "Buff: "+enem.buff+"\n";         
     }
     public void OnPointerExit(PointerEventData eventData)
     {
         target.enabled = false;
-        enemyInfo.text = ""; 
     }
 
-    public void click(){
-        if (flow.state != TurnedBasedSystemScript.States.playerTurnB)
+    public void Clicked(){
+        if (flow.state != TurnedBasedSystem.States.playerTurnB)
             return; 
-        enemyAttri = GetComponentInParent<Unit>(); 
+        enemyAttri = GetComponentInParent<NpcUnit>(); 
     }
 
     

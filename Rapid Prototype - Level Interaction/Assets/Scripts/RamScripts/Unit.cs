@@ -8,8 +8,6 @@ public class Unit : MonoBehaviour
     public int curHealth;
     public string debuff;
     public string buff;  
-    
-     
 
     void Start(){
         Health = 15;
@@ -17,5 +15,6 @@ public class Unit : MonoBehaviour
         debuff = "";
         buff = "";
     }
+
 
 }
