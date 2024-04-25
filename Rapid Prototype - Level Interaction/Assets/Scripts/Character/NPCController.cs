@@ -12,7 +12,7 @@ public class NPCController : MonoBehaviour, Interactable
     }
 
     IEnumerator LoadAsyncScene(){
-        AsyncOperation asyncLoad = SceneManager.LoadSceneAsync("TestCombatScene");
+        AsyncOperation asyncLoad = SceneManager.LoadSceneAsync("TestCombatSceneB");
 
         while(!asyncLoad.isDone)    
         { yield return null; }

@@ -11,8 +11,8 @@ public class ActionTest : MonoBehaviour
     place. button is will be named and that is what 
     */
     // placment for a action script 
-    public int dmg = 10; 
-    public int heal = 25; 
+    public int dmg = 25; 
+    public int heal = 15; 
     public void ActionPunch(Unit enemy){
         enemy.curHealth -= dmg; 
         return; 
@@ -21,7 +21,16 @@ public class ActionTest : MonoBehaviour
         player.curHealth += heal;
         if(player.curHealth > player.Health)
             player.curHealth = player.Health; 
+        return; 
     }
-    public void ActionSomething(Unit enemy){}
+    public void MutliHitAction(Unit enemy){
+        for(int i = 0 ; i < 3; i++)
+            enemy.curHealth -= dmg/3; 
+        return ;
+    }
+    public void PoisonAction(Unit enemy){
+        enemy.debuff = "poison";
+        return; 
+    }
 
 }

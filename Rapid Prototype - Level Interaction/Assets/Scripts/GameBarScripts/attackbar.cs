@@ -6,7 +6,6 @@ public class attackbar : MonoBehaviour
 {
     public bool unlocked;
     public bool onBar;
-
     public string name;
 
 

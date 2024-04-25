@@ -71,6 +71,7 @@
     <Compile Include="Assets\Scripts\GameBarScripts\gameBar.cs" />
     <Compile Include="Assets\Scripts\RamScripts\MultiTargetActionTest.cs" />
     <Compile Include="Assets\Scripts\RamScripts\PointerHover.cs" />
+    <Compile Include="Assets\priorityMoves.cs" />
     <Compile Include="Assets\Scripts\GameBarScripts\BarStamina.cs" />
     <Compile Include="Assets\Scripts\Gameplay\Interactable.cs" />
     <Compile Include="Assets\Scripts\RamScripts\TurnedBasedSystemScript.cs" />

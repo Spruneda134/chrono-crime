@@ -5,29 +5,17 @@ using UnityEngine;
 public class Unit : MonoBehaviour
 {
     public int Health;
-    public int toughness;
     public int curHealth;
-    public int dmg;
-    public string status; 
+    public string debuff;
+    public string buff;  
     
      
 
     void Start(){
-        Health = 100;
-        curHealth = 100; 
-        toughness = 5; 
-        dmg = 10; 
-        status = "";
+        Health = 15;
+        curHealth = 15; 
+        debuff = "";
+        buff = "";
     }
 
-    public void DealDamage(int atk){
-        curHealth -= atk; 
-
-        if(curHealth <=0){
-            // dead
-        }else{
-            // alive 
-        }
-    }
-    
 }

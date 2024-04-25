@@ -11,7 +11,7 @@ public class DoTActionTest : MonoBehaviour
     */
 
     public void DoTAction(Unit enemy){
-        enemy.status = "poison";
+        enemy.debuff = "poison";
     }
 
     // Start is called before the first frame update

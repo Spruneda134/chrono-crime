@@ -2,11 +2,15 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
+using UnityEngine.UI;
 
 public class swapmoves : MonoBehaviour
 {
     public attackbar attackname; 
     private bool selected = false;
+
+    public GameObject moveAllocObj; 
+    public priorityMoves moveAlloc; 
 
 
     public GameObject move1;
@@ -25,14 +29,22 @@ public class swapmoves : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-    move1Script = move1.GetComponent<BarMove>();
-    move2Script = move2.GetComponent<BarMove>();
-    move3Script = move3.GetComponent<BarMove>();
-    move4Script = move4.GetComponent<BarMove>();
+        moveAllocObj = GameObject.Find("MoveListAlloc");
+        moveAlloc = moveAllocObj.GetComponent<priorityMoves>();
+        move1Script = move1.GetComponent<BarMove>();
+        move2Script = move2.GetComponent<BarMove>();
+        move3Script = move3.GetComponent<BarMove>();
+        move4Script = move4.GetComponent<BarMove>();
 
-    MoveDescription.sortingOrder = 3;
-    MoveDescription.sortingLayerID = SortingLayer.NameToID("bar");
-    
+        // get name of actions to array 
+        moveAlloc.UpdateMove1(move1Script.attack);
+        moveAlloc.UpdateMove2(move2Script.attack);
+        moveAlloc.UpdateMove3(move3Script.attack);
+        moveAlloc.UpdateMove4(move4Script.attack);
+        Debug.Log(move1Script.attack);
+
+        MoveDescription.sortingOrder = 3;
+        MoveDescription.sortingLayerID = SortingLayer.NameToID("bar");
     }
 
     // Update is called once per frame
@@ -51,6 +63,7 @@ public class swapmoves : MonoBehaviour
                     move1Script.attack.onBar = false;
                     attackname.onBar = true;
                     move1Script.attack = attackname;
+                    moveAlloc.UpdateMove1(move1Script.attack);
                     // move1scr.ChangeAttackScript(selfattack);
                     move1Script.swappable = false;
                 }
@@ -61,6 +74,7 @@ public class swapmoves : MonoBehaviour
                     move2Script.attack.onBar = false;
                     attackname.onBar = true;
                     move2Script.attack = attackname;
+                    moveAlloc.UpdateMove2(move2Script.attack);
                     // move2scr.ChangeAttackScript(selfattack);
                     move2Script.swappable = false;
                 }
@@ -71,6 +85,7 @@ public class swapmoves : MonoBehaviour
                     move3Script.attack.onBar = false;
                     attackname.onBar = true;
                     move3Script.attack = attackname;
+                    moveAlloc.UpdateMove3(move3Script.attack);
                     // move3scr.ChangeAttackScript(selfattack);
                     move3Script.swappable = false;
                 }
@@ -81,6 +96,7 @@ public class swapmoves : MonoBehaviour
                     move4Script.attack.onBar = false;
                     attackname.onBar = true;
                     move4Script.attack = attackname;
+                    moveAlloc.UpdateMove4(move4Script.attack);
                     // move4scr.ChangeAttackScript(selfattack);
                     move4Script.swappable = false;
                 }
