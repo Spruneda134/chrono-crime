@@ -6227,6 +6227,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   attackname: {fileID: 1701335401}
+  moveAllocObj: {fileID: 0}
   moveAlloc: {fileID: 0}
   move1: {fileID: 1877213327}
   move2: {fileID: 696742287}
@@ -6280,7 +6281,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   unlocked: 1
   onBar: 0
-  name: Adrenaline Rush
 --- !u!114 &161655244
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14905,6 +14905,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   attackname: {fileID: 1937546040}
+  moveAllocObj: {fileID: 0}
   moveAlloc: {fileID: 0}
   move1: {fileID: 1877213327}
   move2: {fileID: 696742287}
@@ -15718,6 +15719,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   attackname: {fileID: 1543393571}
+  moveAllocObj: {fileID: 0}
   moveAlloc: {fileID: 0}
   move1: {fileID: 1877213327}
   move2: {fileID: 696742287}
@@ -16064,6 +16066,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   attackname: {fileID: 1641205364}
+  moveAllocObj: {fileID: 0}
   moveAlloc: {fileID: 0}
   move1: {fileID: 1877213327}
   move2: {fileID: 696742287}
@@ -16103,6 +16106,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5f9cba700335c143a3ed4e32550fffa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  actionMoves: {fileID: 0}
 --- !u!61 &565755855
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -19110,6 +19114,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   attackname: {fileID: 749249908}
+  moveAllocObj: {fileID: 0}
   moveAlloc: {fileID: 0}
   move1: {fileID: 1877213327}
   move2: {fileID: 696742287}
@@ -19163,7 +19168,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   unlocked: 1
   onBar: 0
-  name: Flash Grenade
 --- !u!1 &878651538
 GameObject:
   m_ObjectHideFlags: 0
@@ -19503,6 +19507,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   attackname: {fileID: 1705172041}
+  moveAllocObj: {fileID: 0}
   moveAlloc: {fileID: 0}
   move1: {fileID: 1877213327}
   move2: {fileID: 696742287}
@@ -20580,6 +20585,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   attackname: {fileID: 157274253}
+  moveAllocObj: {fileID: 0}
   moveAlloc: {fileID: 0}
   move1: {fileID: 1877213327}
   move2: {fileID: 696742287}
@@ -20983,7 +20989,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   unlocked: 1
   onBar: 1
-  name: Heal
 --- !u!213 &1344971679
 Sprite:
   m_ObjectHideFlags: 0
@@ -21838,7 +21843,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   unlocked: 1
   onBar: 1
-  name: Smoke Grenade
 --- !u!1 &1543393569
 GameObject:
   m_ObjectHideFlags: 0
@@ -21885,7 +21889,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   unlocked: 1
   onBar: 0
-  name: Knife Throw
 --- !u!213 &1554450765
 Sprite:
   m_ObjectHideFlags: 0
@@ -22295,6 +22298,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   attackname: {fileID: 1287022219}
+  moveAllocObj: {fileID: 0}
   moveAlloc: {fileID: 0}
   move1: {fileID: 1877213327}
   move2: {fileID: 696742287}
@@ -22523,7 +22527,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   unlocked: 0
   onBar: 0
-  name: Steroid Injection
 --- !u!1 &1654590641
 GameObject:
   m_ObjectHideFlags: 0
@@ -22745,7 +22748,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   unlocked: 1
   onBar: 1
-  name: Kick
 --- !u!1 &1705172039
 GameObject:
   m_ObjectHideFlags: 0
@@ -22792,7 +22794,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   unlocked: 1
   onBar: 0
-  name: Punch
 --- !u!114 &1766253326
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23155,6 +23156,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   attackname: {fileID: 2119884312}
+  moveAllocObj: {fileID: 0}
   moveAlloc: {fileID: 0}
   move1: {fileID: 1877213327}
   move2: {fileID: 696742287}
@@ -23477,6 +23479,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   attackname: {fileID: 1535435750}
+  moveAllocObj: {fileID: 0}
   moveAlloc: {fileID: 0}
   move1: {fileID: 1877213327}
   move2: {fileID: 696742287}
@@ -23662,7 +23665,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   unlocked: 0
   onBar: 0
-  name: Protect
 --- !u!114 &1941230434
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -60539,6 +60541,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5f9cba700335c143a3ed4e32550fffa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  actionMoves: {fileID: 278173903}
 --- !u!1 &2104692981
 GameObject:
   m_ObjectHideFlags: 0
@@ -60791,7 +60794,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   unlocked: 1
   onBar: 1
-  name: Self Destruct
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

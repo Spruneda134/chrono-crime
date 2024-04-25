@@ -5,6 +5,7 @@ using UnityEngine.SceneManagement;
 
 public class NPCController : MonoBehaviour, Interactable
 {
+    public GameObject actionMoves; 
     public void Interact()
     {
         Debug.Log("Interacting with NPC");
@@ -12,10 +13,15 @@ public class NPCController : MonoBehaviour, Interactable
     }
 
     IEnumerator LoadAsyncScene(){
-        AsyncOperation asyncLoad = SceneManager.LoadSceneAsync("TestCombatSceneB");
+        Scene curScene = SceneManager.GetActiveScene(); 
+        AsyncOperation asyncLoad = SceneManager.LoadSceneAsync("TestCombatSceneB", LoadSceneMode.Additive);
 
         while(!asyncLoad.isDone)    
         { yield return null; }
+
+        SceneManager.MoveGameObjectToScene(actionMoves, SceneManager.GetSceneByName("TestCombatSceneB"));
+
+        SceneManager.UnloadSceneAsync(curScene);
 
     }
 
