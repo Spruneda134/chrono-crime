@@ -8,15 +8,15 @@ public class gameBar : MonoBehaviour
     private bool onScreen = false;
 
     public GameObject MoveListBar;
-    public TextMeshPro GameText; 
+    public TextMeshPro MoveUnavailable; 
 
     public TextMeshPro ControlDescription; 
 
     // Start is called before the first frame update
     void Start()
     {
-        GameText.sortingOrder = 3; // Adjusts sorting layer
-        GameText.sortingLayerID = SortingLayer.NameToID("bar"); // refers to our layer
+        MoveUnavailable.sortingOrder = 3; // Adjusts sorting layer
+        MoveUnavailable.sortingLayerID = SortingLayer.NameToID("bar"); // refers to our layer
 
         ControlDescription.sortingOrder = 3; // Adjusts sorting layer
         ControlDescription.sortingLayerID = SortingLayer.NameToID("bar"); // refers to our layer
@@ -28,7 +28,7 @@ public class gameBar : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.M)) // Check if the 'm' key is pressed
         {
-            GameText.text = ""; 
+            MoveUnavailable.text = ""; 
             HandleMKeyPress();
         }
         
@@ -49,7 +49,7 @@ public class gameBar : MonoBehaviour
         position2.x = 8;
         }
         else{ // if its off screen, move it on screen
-        currentPosition.x = 13;
+        currentPosition.x = 10;
         onScreen = true;
 
         // position2.x = -8;
