@@ -24,12 +24,15 @@ public class swapmoves : MonoBehaviour
     private BarMove move4Script;
 
     public TextMeshPro GameText; 
+    public GameObject moveDescirObj; 
     public TextMeshPro MoveDescription; 
 
     // Start is called before the first frame update
     void Start()
     {
         moveAllocObj = GameObject.Find("MoveListAlloc");
+        moveDescirObj = GameObject.Find("textbar");
+        MoveDescription = moveDescirObj.GetComponent<TextMeshPro>();
         moveAlloc = moveAllocObj.GetComponent<priorityMoves>();
         move1Script = move1.GetComponent<BarMove>();
         move2Script = move2.GetComponent<BarMove>();

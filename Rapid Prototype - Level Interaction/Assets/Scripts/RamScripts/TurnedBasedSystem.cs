@@ -14,23 +14,26 @@ public class TurnedBasedSystem : MonoBehaviour
     */
     public enum States { setUp, playerTurnA, playerTurnB, EndPhase, enemyTurn, won, lose}
     public States state;
+
+    // other gameObj components 
     public TextMeshProUGUI actionSeq; 
     public PointerHover selectScript; 
-    public NpcUnit npc; 
     public SpriteRenderer backBtn; 
-    public ActionTest actionSelected; 
+    
+    // in script variables  
     public string btnName; 
-    bool pressedBackBtn =false ; 
+
+    // Player and Enemy Scripts 
     public PlayerUnit Player; 
+    public NpcUnit npc;
+
+
     void Start()
     {
         backBtn.enabled = false; 
         state = States.setUp;
-        actionSelected = GetComponent<ActionTest>(); 
-
         StartCoroutine(Setup()); 
     }
-
 
     IEnumerator Setup(){
         state = States.setUp; 
@@ -44,103 +47,30 @@ public class TurnedBasedSystem : MonoBehaviour
         state = States.playerTurnA;
     }
 
-    IEnumerator EnemyAction(int n){
-        switch(n){
-            case 0:
-                actionSeq.text = "Enemy uses Bleep Blop";
-                yield return new WaitForSeconds(1f);
-                
-                if(Player.debuff == "DefenceDown" && npc.buff == "PowerUp"){
-                    Player.curHealth = 0;actionSeq.text = "You take BIG damage";}
-                else if(Player.debuff == "DefenceDown" || npc.buff == "PowerUp"){
-                    Player.curHealth -= 12;actionSeq.text = "You take 12 damage";}
-                else{
-                    // regular attack 
-                    actionSeq.text = "You take 9 damage";
-                    Player.curHealth -= 9;
-                }
-                yield return new WaitForSeconds(2f);
-                break; 
-            case 1: 
-                actionSeq.text = "Enemy uses Fiber Optics";
-                yield return new WaitForSeconds(1f);
-                actionSeq.text = "Player defence is down...";
-                Player.debuff = "DefenceDown";
-                yield return new WaitForSeconds(2f);
-                break; 
-            case 2:
-                actionSeq.text = "Enemy uses Systems Scan";
-                yield return new WaitForSeconds(1f);
-                actionSeq.text = "Enemy attack power has gone up!";
-                npc.buff = "PowerUp";
-                yield return new WaitForSeconds(2f);
-                break; 
-            case 3:
-                actionSeq.text = "Enemy gazes at flower";
-                yield return new WaitForSeconds(1f);
-                actionSeq.text = "Nothing happens... ";
-                yield return new WaitForSeconds(2f);
-                break; 
-            default:
-                // someting went wrong 
-                break; 
-        }
-        if(Player.curHealth <= 0){
-            // plahyer has lost
-            StartCoroutine(PlayerLose());
-        }else{
-            selectScript.GetSet = null;
-            StartCoroutine(PlayerTurn());
-        }
-         
-    }
-
     IEnumerator EnemyTurn(){
         state = States.enemyTurn; 
         backBtn.enabled = false;
         yield return new WaitForSeconds(3f);
-
         int rnd = UnityEngine.Random.Range(0,3); 
-        StartCoroutine(EnemyAction(rnd));
-        
+        yield return StartCoroutine(npc.EnemyActions(rnd, Player));
+        EndPhase();
+        if(npc != null)
+            npc = null; 
+        StartCoroutine(PlayerTurn());
     }
 
     IEnumerator ActionCommence(){
-        if(btnName == "Punch"){
-            actionSelected.ActionPunch(npc);
-            actionSeq.text = actionSelected.name + " dealt " + actionSelected.dmg + " to " + npc;
-            yield return new WaitForSeconds(3f);
-        }
-        else if(btnName == "Heal"){
-            actionSelected.ActionHeal(Player);
-            actionSeq.text = actionSelected.name + " Healed Player " + actionSelected.heal; 
-            yield return new WaitForSeconds(3f);
-        }
-        else if(btnName =="MultiHit"){
-            actionSelected.MutliHitAction(npc);
-            actionSeq.text = actionSelected.name + " Hit Enemy 3 times ";  
-            yield return new WaitForSeconds(3f);
-        }
-        else if(btnName =="Poison"){
-            actionSelected.PoisonAction(npc);
-            actionSeq.text = actionSelected.name + " Poisoned Enemy " ;  
-            yield return new WaitForSeconds(3f);
-        }
-        else{
-            //something went wrong
-            actionSeq.text = "somethin went wrong";
-        }
-
-        if(actionSelected.DebuffAction(npc)){
-            // if true a end phase step will happen 
-            state = States.EndPhase;
-            actionSeq.text = "Enemy takes 2pt of poison damage";
-            yield return new WaitForSeconds(3f);
-        }
-        else{
-            // no end phase step 
-        }
+        backBtn.enabled = false; 
+        yield return StartCoroutine(Player.PlayerActions(btnName, npc));
         
+        EndPhase(); 
+        StartCoroutine(EnemyTurn());
+    }
+    
+    public void EndPhase(){
+        // check for DoT on both player and enemy 
+
+        // check for game outcome
         if(npc.curHealth <= 0)
         {
             // player has won
@@ -151,21 +81,9 @@ public class TurnedBasedSystem : MonoBehaviour
             StartCoroutine(PlayerLose());
         }
         else{
-            // game is ongoing
-            StartCoroutine(EnemyTurn());  
         }
-    }
-    
-    bool EndPhase(){
-        if(selectScript.GetSet == null)
-            return false; 
-        if(actionSelected == null)
-            return false; 
-        npc = selectScript.GetSet; 
-        backBtn.enabled = false; 
-
-        StartCoroutine(ActionCommence());
-        return true;
+        if(btnName != null)
+            btnName = null; 
     }
     
     IEnumerator PlayerWin(){
@@ -197,17 +115,15 @@ public class TurnedBasedSystem : MonoBehaviour
         backBtn.enabled = true; 
         btnName = _btn.name; 
         
+        // causes error due to npc not being enabled 
         if(btnName == "Heal"){
-            actionSelected.ActionHeal(Player);
-            actionSeq.text = "selected: " + btnName; 
-            StartCoroutine(EnemyTurn());
+            StartCoroutine(ActionCommence());
         }else{
             actionSeq.text = "selected: " + btnName + "\n Select Enemy: ";
             // save btn, deactivate buttons, wait for enemy selection
             state = States.playerTurnB;
             StartCoroutine(WaitForSelectEnemy());
         }
-        
     }
 
     IEnumerator WaitForSelectEnemy(){
@@ -217,21 +133,21 @@ public class TurnedBasedSystem : MonoBehaviour
     private IEnumerator SelectEnemy(){
         bool loop = false; 
         while(!loop){
+            npc = selectScript.GetSet;
             if(Input.GetKeyDown("backspace")){
                 actionSeq.text = "BackBtn ";
                 StartCoroutine(PlayerTurn());
                 loop = true; 
-                
             }
-            else if(pressedBackBtn){
+            else if(backBtn.enabled == false){
                 actionSeq.text = "BackBtn ";
                 StartCoroutine(PlayerTurn());
                 loop = true; 
-                pressedBackBtn = false; 
-                
             }
-            else if(EndPhase())
-                loop = true; 
+            else if(npc != null){
+                loop = true;
+                StartCoroutine(ActionCommence());
+            }
             else
                 yield return null; 
         }
@@ -240,7 +156,6 @@ public class TurnedBasedSystem : MonoBehaviour
     public void BackBtnClick(){
         if(state != States.playerTurnB)
             return; 
-        pressedBackBtn = true; 
         backBtn.enabled = false; 
     }
 

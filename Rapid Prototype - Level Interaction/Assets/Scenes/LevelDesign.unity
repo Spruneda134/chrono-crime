@@ -6234,6 +6234,7 @@ MonoBehaviour:
   move3: {fileID: 2053067539}
   move4: {fileID: 432109710}
   GameText: {fileID: 1016194467}
+  moveDescirObj: {fileID: 0}
   MoveDescription: {fileID: 0}
 --- !u!1 &157274251
 GameObject:
@@ -14912,6 +14913,7 @@ MonoBehaviour:
   move3: {fileID: 2053067539}
   move4: {fileID: 432109710}
   GameText: {fileID: 1016194467}
+  moveDescirObj: {fileID: 0}
   MoveDescription: {fileID: 0}
 --- !u!1 &432109710
 GameObject:
@@ -15726,6 +15728,7 @@ MonoBehaviour:
   move3: {fileID: 2053067539}
   move4: {fileID: 432109710}
   GameText: {fileID: 1016194467}
+  moveDescirObj: {fileID: 0}
   MoveDescription: {fileID: 0}
 --- !u!1 &540187568
 GameObject:
@@ -16073,6 +16076,7 @@ MonoBehaviour:
   move3: {fileID: 2053067539}
   move4: {fileID: 432109710}
   GameText: {fileID: 1016194467}
+  moveDescirObj: {fileID: 0}
   MoveDescription: {fileID: 0}
 --- !u!1 &565755853
 GameObject:
@@ -19121,6 +19125,7 @@ MonoBehaviour:
   move3: {fileID: 2053067539}
   move4: {fileID: 432109710}
   GameText: {fileID: 1016194467}
+  moveDescirObj: {fileID: 0}
   MoveDescription: {fileID: 0}
 --- !u!1 &749249906
 GameObject:
@@ -19514,7 +19519,8 @@ MonoBehaviour:
   move3: {fileID: 2053067539}
   move4: {fileID: 432109710}
   GameText: {fileID: 1016194467}
-  MoveDescription: {fileID: 0}
+  moveDescirObj: {fileID: 0}
+  MoveDescription: {fileID: 1016194467}
 --- !u!1 &906533584
 GameObject:
   m_ObjectHideFlags: 0
@@ -20592,6 +20598,7 @@ MonoBehaviour:
   move3: {fileID: 2053067539}
   move4: {fileID: 432109710}
   GameText: {fileID: 1016194467}
+  moveDescirObj: {fileID: 0}
   MoveDescription: {fileID: 0}
 --- !u!1 &1182001875
 GameObject:
@@ -22305,6 +22312,7 @@ MonoBehaviour:
   move3: {fileID: 2053067539}
   move4: {fileID: 432109710}
   GameText: {fileID: 1016194467}
+  moveDescirObj: {fileID: 0}
   MoveDescription: {fileID: 0}
 --- !u!1 &1608602485
 GameObject:
@@ -23163,6 +23171,7 @@ MonoBehaviour:
   move3: {fileID: 2053067539}
   move4: {fileID: 432109710}
   GameText: {fileID: 1016194467}
+  moveDescirObj: {fileID: 0}
   MoveDescription: {fileID: 0}
 --- !u!1 &1877213327
 GameObject:
@@ -23486,6 +23495,7 @@ MonoBehaviour:
   move3: {fileID: 2053067539}
   move4: {fileID: 432109710}
   GameText: {fileID: 1016194467}
+  moveDescirObj: {fileID: 0}
   MoveDescription: {fileID: 0}
 --- !u!1 &1935176270
 GameObject:

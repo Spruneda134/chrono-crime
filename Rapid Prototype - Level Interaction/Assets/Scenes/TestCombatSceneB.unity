@@ -707,9 +707,9 @@ MonoBehaviour:
   actionSeq: {fileID: 665537020}
   selectScript: {fileID: 1510592411}
   backBtn: {fileID: 1385768696}
-  actionSelected: {fileID: 0}
   btnName: 
   Player: {fileID: 1434060455}
+  npc: {fileID: 0}
 --- !u!4 &586513685
 Transform:
   m_ObjectHideFlags: 0
@@ -1273,6 +1273,8 @@ MonoBehaviour:
   curHealth: 0
   debuff: 
   buff: 
+  dmg: 0
+  actSeq: {fileID: 665537020}
 --- !u!1 &796358628
 GameObject:
   m_ObjectHideFlags: 0
@@ -2099,6 +2101,9 @@ MonoBehaviour:
   curHealth: 0
   debuff: 
   buff: 
+  dmg: 0
+  heal: 0
+  actSeq: {fileID: 665537020}
 --- !u!1 &1450368089
 GameObject:
   m_ObjectHideFlags: 0
@@ -2469,6 +2474,7 @@ GameObject:
   - component: {fileID: 1684764969}
   - component: {fileID: 1684764971}
   - component: {fileID: 1684764970}
+  - component: {fileID: 1684764972}
   m_Layer: 5
   m_Name: ActionPanel
   m_TagString: Untagged
@@ -2537,6 +2543,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1684764968}
   m_CullTransparentMesh: 1
+--- !u!114 &1684764972
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1684764968}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c63892874d0eeb24c9a7403820397e3b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  arrMoves: []
 --- !u!1 &1767252715
 GameObject:
   m_ObjectHideFlags: 0
