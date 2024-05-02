@@ -35,7 +35,7 @@ public class PopUpScript : MonoBehaviour
         private IEnumerator FadeOutRoutine()
     {
         // Wait for 5 seconds
-        yield return new WaitForSeconds(5f);
+        yield return new WaitForSeconds(4f);
 
         float currTime = 0f;
 

@@ -25,6 +25,7 @@ public class swapmoves : MonoBehaviour
 
     public TextMeshPro GameText; 
     public TextMeshPro MoveDescription; 
+    public string Description;
 
     // Start is called before the first frame update
     void Start()
@@ -142,11 +143,13 @@ public class swapmoves : MonoBehaviour
     void OnMouseOver()
     {
         //If your mouse hovers over the GameObject with the script attached, output this message
-        MoveDescription.text = "Move Description";
+        if(attackname.unlocked){
+            MoveDescription.text = Description;
+        }
 
         if (!attackname.unlocked){
             GameText.text = "Move has not been unlocked yet";
-
+            MoveDescription.text = "????";
         }
         else if(attackname.onBar){
             GameText.text = "Move is already on bar";
