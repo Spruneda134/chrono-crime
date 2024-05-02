@@ -5,10 +5,12 @@ using UnityEngine.SceneManagement;
 
 public class NPCController : MonoBehaviour, Interactable
 {
+    [SerializeField] Dialog dialog;
     public GameObject actionMoves; 
     public void Interact()
     {
         Debug.Log("Interacting with NPC");
+        //StartCoroutine(DialogManager.Instance.ShowDialog(dialog)); // for dialog, still working on it
         StartCoroutine(LoadAsyncScene());
     }
 
