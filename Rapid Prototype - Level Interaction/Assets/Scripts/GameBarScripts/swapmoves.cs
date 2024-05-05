@@ -32,9 +32,11 @@ public class swapmoves : MonoBehaviour
     void Start()
     {
         moveAllocObj = GameObject.Find("MoveListAlloc");
-        moveDescirObj = GameObject.Find("textbar");
-        MoveDescription = moveDescirObj.GetComponent<TextMeshPro>();
         moveAlloc = moveAllocObj.GetComponent<priorityMoves>();
+
+        moveDescirObj = GameObject.Find("descriptionbar");
+        MoveDescription = moveDescirObj.GetComponent<TextMeshPro>();
+        
         move1Script = move1.GetComponent<BarMove>();
         move2Script = move2.GetComponent<BarMove>();
         move3Script = move3.GetComponent<BarMove>();

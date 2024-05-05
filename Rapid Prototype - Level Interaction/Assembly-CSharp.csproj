@@ -72,13 +72,12 @@
     <Compile Include="Assets\Scripts\GameBarScripts\gameBar.cs" />
     <Compile Include="Assets\Scripts\RamScripts\PointerHover.cs" />
     <Compile Include="Assets\Scripts\JaredScripts\Character\PlayerController.cs" />
-    <Compile Include="Assets\priorityMoves.cs" />
     <Compile Include="Assets\Scripts\GameBarScripts\BarStamina.cs" />
-    <Compile Include="Assets\setActionMoves.cs" />
     <Compile Include="Assets\Scripts\RamScripts\PlayerUnit.cs" />
     <Compile Include="Assets\Scripts\JaredScripts\Gameplay\DialogManager.cs" />
     <Compile Include="Assets\Scripts\JaredScripts\Character\NPCController.cs" />
     <Compile Include="Assets\Scripts\RamScripts\ActionTest.cs" />
+    <Compile Include="Assets\Scripts\RamScripts\setActionMoves.cs" />
     <Compile Include="Assets\Scripts\GameBarScripts\PopUpScript.cs" />
     <Compile Include="Assets\Scripts\RamScripts\UI.cs" />
     <Compile Include="Assets\Scripts\GameBarScripts\swapmoves.cs" />
@@ -88,7 +87,7 @@
     <Compile Include="Assets\Scripts\GameBarScripts\BarHealth.cs" />
     <Compile Include="Assets\Scripts\JaredScripts\Character\ItemsDialog.cs" />
     <Compile Include="Assets\Scripts\RamScripts\TurnedBasedSystem.cs" />
-    <Compile Include="Assets\Scripts\RamScripts\Unit.cs" />
+    <Compile Include="Assets\Scripts\RamScripts\priorityMoves.cs" />
     <Compile Include="Assets\Scripts\JaredScripts\Gameplay\Interactable.cs" />
   </ItemGroup>
   <ItemGroup>

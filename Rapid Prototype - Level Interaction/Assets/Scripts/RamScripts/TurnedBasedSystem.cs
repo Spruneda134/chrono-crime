@@ -17,11 +17,11 @@ public class TurnedBasedSystem : MonoBehaviour
 
     // other gameObj components 
     public TextMeshProUGUI actionSeq; 
-    public PointerHover selectScript; 
+    public PointerHover selNpc; 
     public SpriteRenderer backBtn; 
     
     // in script variables  
-    public string btnName; 
+    public string actionName; 
 
     // Player and Enemy Scripts 
     public PlayerUnit Player; 
@@ -54,14 +54,16 @@ public class TurnedBasedSystem : MonoBehaviour
         int rnd = UnityEngine.Random.Range(0,3); 
         yield return StartCoroutine(npc.EnemyActions(rnd, Player));
         EndPhase();
-        if(npc != null)
-            npc = null; 
+        if(npc != null){
+            npc = null;
+            selNpc.GetSet= null; 
+        }
         StartCoroutine(PlayerTurn());
     }
 
     IEnumerator ActionCommence(){
         backBtn.enabled = false; 
-        yield return StartCoroutine(Player.PlayerActions(btnName, npc));
+        yield return StartCoroutine(Player.PlayerActions(actionName, npc));
         
         EndPhase(); 
         StartCoroutine(EnemyTurn());
@@ -82,8 +84,8 @@ public class TurnedBasedSystem : MonoBehaviour
         }
         else{
         }
-        if(btnName != null)
-            btnName = null; 
+        if(actionName != null)
+            actionName = null; 
     }
     
     IEnumerator PlayerWin(){
@@ -113,13 +115,17 @@ public class TurnedBasedSystem : MonoBehaviour
             return; 
         // after btn press have the abort btn reveal itself 
         backBtn.enabled = true; 
-        btnName = _btn.name; 
-        
+        actionName = _btn.GetComponentInChildren<TextMeshProUGUI>().text;
+
         // causes error due to npc not being enabled 
-        if(btnName == "Heal"){
+        if(actionName == "Partial Heal"||actionName == "Heal"){
+            state = States.playerTurnB;
+            actionSeq.text = "selected: " + actionName;
+            npc = GameObject.Find("Enemy").GetComponent<NpcUnit>();
             StartCoroutine(ActionCommence());
-        }else{
-            actionSeq.text = "selected: " + btnName + "\n Select Enemy: ";
+        }
+        else{
+            actionSeq.text = "selected: " + actionName + "\n Select Enemy: ";
             // save btn, deactivate buttons, wait for enemy selection
             state = States.playerTurnB;
             StartCoroutine(WaitForSelectEnemy());
@@ -133,7 +139,7 @@ public class TurnedBasedSystem : MonoBehaviour
     private IEnumerator SelectEnemy(){
         bool loop = false; 
         while(!loop){
-            npc = selectScript.GetSet;
+            npc = selNpc.GetSet;
             if(Input.GetKeyDown("backspace")){
                 actionSeq.text = "BackBtn ";
                 StartCoroutine(PlayerTurn());

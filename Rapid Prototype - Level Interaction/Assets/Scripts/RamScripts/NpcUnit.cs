@@ -27,7 +27,7 @@ public class NpcUnit : MonoBehaviour
                 actSeq.text = "Enemy uses Bleep Blop";
                 yield return new WaitForSeconds(1f);
                 if(opp.debuff == "DefenceDown" && buff == "PowerUp"){
-                    opp.curHealth = 0;
+                    opp.curHealth -= (int)(opp.Health * 0.70);
                     actSeq.text = "You take BIG damage";
                     }
                 else if(opp.debuff == "DefenceDown" || buff == "PowerUp"){

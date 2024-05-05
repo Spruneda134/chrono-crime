@@ -9,6 +9,7 @@ public class NPCController : MonoBehaviour, Interactable
     public GameObject actionMoves; 
     public void Interact()
     {
+        actionMoves = GameObject.Find("MoveListAlloc");
         Debug.Log("Interacting with NPC");
         //StartCoroutine(DialogManager.Instance.ShowDialog(dialog)); // for dialog, still working on it
         StartCoroutine(LoadAsyncScene());

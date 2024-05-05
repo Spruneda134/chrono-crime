@@ -28,6 +28,7 @@ public class UI : MonoBehaviour
     public void GetPlayerInfo(){
         playerInfo.text = 
         "Player: "+"\n"+
+        "Stamina: " + player.stamina+ "\n" + 
         "Health: "+player.curHealth+"\n"+ 
         "Debuff: "+player.debuff+"\n"+
         "Buff: "+player.buff+"\n";

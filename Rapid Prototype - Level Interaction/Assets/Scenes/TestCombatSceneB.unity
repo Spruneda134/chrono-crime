@@ -705,9 +705,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   state: 0
   actionSeq: {fileID: 665537020}
-  selectScript: {fileID: 1510592411}
+  selNpc: {fileID: 1510592411}
   backBtn: {fileID: 1385768696}
-  btnName: 
+  actionName: 
   Player: {fileID: 1434060455}
   npc: {fileID: 0}
 --- !u!4 &586513685
@@ -1333,7 +1333,7 @@ GameObject:
   - component: {fileID: 1076560927}
   - component: {fileID: 1076560926}
   m_Layer: 5
-  m_Name: MultiHit
+  m_Name: Button3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1678,7 +1678,7 @@ GameObject:
   - component: {fileID: 1329295633}
   - component: {fileID: 1329295632}
   m_Layer: 5
-  m_Name: Heal
+  m_Name: Button2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2101,6 +2101,7 @@ MonoBehaviour:
   curHealth: 0
   debuff: 
   buff: 
+  stamina: 0
   dmg: 0
   heal: 0
   actSeq: {fileID: 665537020}
@@ -2315,6 +2316,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   target: {fileID: 1510592410}
   flow: {fileID: 586513684}
+  enemyAttri: {fileID: 0}
 --- !u!1 &1636762738
 GameObject:
   m_ObjectHideFlags: 0
@@ -2329,7 +2331,7 @@ GameObject:
   - component: {fileID: 1636762740}
   - component: {fileID: 1636762743}
   m_Layer: 5
-  m_Name: Punch
+  m_Name: Button1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2475,6 +2477,7 @@ GameObject:
   - component: {fileID: 1684764971}
   - component: {fileID: 1684764970}
   - component: {fileID: 1684764972}
+  - component: {fileID: 1684764973}
   m_Layer: 5
   m_Name: ActionPanel
   m_TagString: Untagged
@@ -2556,6 +2559,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   arrMoves: []
+--- !u!114 &1684764973
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1684764968}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae7e289977c480f4697ba621ad5b646c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  moveGrab: {fileID: 0}
+  actionList: {fileID: 0}
+  moves: []
+  btns: []
 --- !u!1 &1767252715
 GameObject:
   m_ObjectHideFlags: 0
@@ -2569,7 +2588,7 @@ GameObject:
   - component: {fileID: 1767252718}
   - component: {fileID: 1767252717}
   m_Layer: 5
-  m_Name: Poison
+  m_Name: Button4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

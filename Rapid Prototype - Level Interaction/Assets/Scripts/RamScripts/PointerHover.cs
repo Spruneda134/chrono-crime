@@ -9,7 +9,7 @@ public class PointerHover : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
 {
     public SpriteRenderer target;
     public TurnedBasedSystem flow; 
-    NpcUnit enemyAttri; 
+    public NpcUnit enemyAttri; 
     // Start is called before the first frame update
     void Start()
     {
