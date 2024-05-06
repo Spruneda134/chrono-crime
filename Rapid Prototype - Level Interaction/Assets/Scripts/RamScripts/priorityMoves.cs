@@ -6,6 +6,7 @@ using UnityEngine;
 public class priorityMoves : MonoBehaviour
 {
     public string[] arrMoves;
+    public bool dead;  
 
     // Start is called before the first frame update
     void Start()

@@ -36,6 +36,7 @@ public class UI : MonoBehaviour
 
     public void GetEnemyInfo(){
         enemyInfo.text = 
+        "Enemy: " +"\n"+
         "Health: "+enemy.curHealth+"\n"+ 
         "Debuff: "+enemy.debuff+"\n"+
         "Buff: "+enemy.buff+"\n";

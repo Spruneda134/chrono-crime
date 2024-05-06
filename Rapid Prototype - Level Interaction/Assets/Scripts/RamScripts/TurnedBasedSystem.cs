@@ -19,6 +19,9 @@ public class TurnedBasedSystem : MonoBehaviour
     public TextMeshProUGUI actionSeq; 
     public PointerHover selNpc; 
     public SpriteRenderer backBtn; 
+
+    public GameObject actionMoves; 
+    public priorityMoves setNPC; 
     
     // in script variables  
     public string actionName; 
@@ -30,6 +33,8 @@ public class TurnedBasedSystem : MonoBehaviour
 
     void Start()
     {
+        actionMoves = GameObject.Find("MoveListAlloc");
+        setNPC = GameObject.Find("MoveListAlloc").GetComponent<priorityMoves>();
         backBtn.enabled = false; 
         state = States.setUp;
         StartCoroutine(Setup()); 
@@ -93,14 +98,19 @@ public class TurnedBasedSystem : MonoBehaviour
         actionSeq.text = "Defeated " + npc; 
         yield return new WaitForSeconds(2f);
         //load previous scene with defeated enemy 
+        setNPC.dead = true; 
         StartCoroutine(LoadAsyncScene());
     }
 
     IEnumerator LoadAsyncScene(){
-        AsyncOperation asyncLoad = SceneManager.LoadSceneAsync("LevelDesign");
+        Scene curScene = SceneManager.GetActiveScene(); 
+        AsyncOperation asyncLoad = SceneManager.LoadSceneAsync("LevelDesign", LoadSceneMode.Additive);
 
         while(!asyncLoad.isDone)    
         { yield return null; }
+
+        SceneManager.MoveGameObjectToScene(actionMoves, SceneManager.GetSceneByName("LevelDesign"));
+        SceneManager.UnloadSceneAsync(curScene);
     }
     IEnumerator PlayerLose(){
         state = States.lose; 
