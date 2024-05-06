@@ -24,6 +24,7 @@ public class swapmoves : MonoBehaviour
     private BarMove move4Script;
 
     public TextMeshPro GameText; 
+    public GameObject moveDescirObj; 
     public TextMeshPro MoveDescription; 
     public string Description;
 
@@ -32,6 +33,10 @@ public class swapmoves : MonoBehaviour
     {
         moveAllocObj = GameObject.Find("MoveListAlloc");
         moveAlloc = moveAllocObj.GetComponent<priorityMoves>();
+
+        moveDescirObj = GameObject.Find("descriptionbar");
+        MoveDescription = moveDescirObj.GetComponent<TextMeshPro>();
+        
         move1Script = move1.GetComponent<BarMove>();
         move2Script = move2.GetComponent<BarMove>();
         move3Script = move3.GetComponent<BarMove>();
