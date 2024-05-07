@@ -12321,6 +12321,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4befc66d0fd9b454e8115d8fc8c48dbf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  attackname: {fileID: 0}
   dialog:
     lines:
     - Maybe that terminal opens this door...
@@ -13092,6 +13093,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4befc66d0fd9b454e8115d8fc8c48dbf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  attackname: {fileID: 0}
   dialog:
     lines:
     - Looks like I need a door code...
@@ -13132,6 +13134,7 @@ MonoBehaviour:
     lines: []
   actionMoves: {fileID: 0}
   NPC: {fileID: 0}
+  attackname: {fileID: 1955545722}
 --- !u!61 &565755855
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -13956,6 +13959,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4befc66d0fd9b454e8115d8fc8c48dbf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  attackname: {fileID: 1717746108}
   dialog:
     lines:
     - This is a paper...
@@ -20812,6 +20816,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4befc66d0fd9b454e8115d8fc8c48dbf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  attackname: {fileID: 303690161}
   dialog:
     lines:
     - It's just a  paper...
@@ -21711,6 +21716,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4befc66d0fd9b454e8115d8fc8c48dbf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  attackname: {fileID: 0}
   dialog:
     lines:
     - I can't leave until I stop the evil corporation.
@@ -64544,6 +64550,7 @@ MonoBehaviour:
     - I'll show you the way out!
   actionMoves: {fileID: 278173903}
   NPC: {fileID: 0}
+  attackname: {fileID: 1955545722}
 --- !u!1 &2073329407
 GameObject:
   m_ObjectHideFlags: 0
@@ -64592,6 +64599,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4befc66d0fd9b454e8115d8fc8c48dbf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  attackname: {fileID: 0}
   dialog:
     lines:
     - Maybe that terminal opens this door...

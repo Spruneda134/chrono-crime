@@ -7,9 +7,12 @@ public class NPCController : MonoBehaviour, Interactable
 {
     [SerializeField] Dialog dialog;
     public GameObject actionMoves; 
+    
 
     // ram script edit, get enemy object to remove it 
     public GameObject NPC; 
+    //move 5
+    public attackbar attackname;
 
     void Start(){
         NPC = GameObject.Find("NPC");
@@ -17,6 +20,7 @@ public class NPCController : MonoBehaviour, Interactable
     }
     void Update(){
         if(actionMoves.GetComponent<priorityMoves>().dead == true){
+            attackname.unlocked = true;
             NPC.SetActive(false);
         }
     }
