@@ -11,7 +11,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 2cda990e2423bbf4892e6590ba056729
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/TestCombatScene.unity
     guid: aa5aee6e076c6fc409cd9966c480fdd7
   - enabled: 1
@@ -20,5 +20,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/TestCombatSceneB.unity
     guid: 047ba8ef361cc3842a62e8d6be143a46
+  - enabled: 1
+    path: Assets/Scenes/TestCombatSceneC.unity
+    guid: 8dc9debdcf1c0ea408bc7444073a67f3
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0
